@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arham’s Birthday Countdown 🎉</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(to bottom, #141e30, #243b55);
+      font-family: 'Poppins', sans-serif;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 420px;
+      padding: 35px 30px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(18px);
+      border-radius: 30px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+      z-index: 10;
+    }
+
+    h1 {
+      font-size: 1.7em;
+      margin-top: 0;
+    }
+
+    p {
+      font-size: 0.95em;
+      opacity: 0.85;
+    }
+
+    .timer {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 25px 0;
+    }
+
+    .unit {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 14px 8px;
+      border-radius: 16px;
+    }
+
+    .num {
+      font-size: 1.7em;
+      font-weight: 600;
+      color: #ffd166;
+    }
+
+    .label {
+      font-size: 0.65em;
+      opacity: 0.7;
+      text-transform: uppercase;
+    }
+
+    #msg {
+      display: none;
+      font-size: 1.4em;
+      margin-top: 20px;
+      animation: pop 1.4s infinite;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 11px 26px;
+      border-radius: 24px;
+      border: none;
+      background: #ffd166;
+      color: #222;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .burst {
+      position: fixed;
+      font-size: 18px;
+      animation: burst 1.2s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes burst {
+      0% { transform: scale(0.2); opacity: 1; }
+      100% { transform: scale(2.5); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1 id="title">Countdown to Arham’s Birthday 🎂</h1>
+    <p>Always proud to call you my brother 💙</p>
+
+    <div id="timer" class="timer">
+      <div class="unit">
+        <div class="num" id="d">00</div>
+        <div class="label">Days</div>
+      </div>
+      <div class="unit">
+        <div class="num" id="h">00</div>
+        <div class="label">Hours</div>
+      </div>
+      <div class="unit">
+        <div class="num" id="m">00</div>
+        <div class="label">Minutes</div>
+      </div>
+      <div class="unit">
+        <div class="num" id="s">00</div>
+        <div class="label">Seconds</div>
+      </div>
+    </div>
+
+    <div id="msg">
+      🎉 Happy Birthday, Arham! 🎉  
+      <br>
+      <small>May this year bring success, strength, and happiness 🎁</small>
+    </div>
+
+    <button id="btn" onclick="playMusic()">Play Birthday Song 🎶</button>
+  </div>
+
+  <audio id="song" loop>
+    <source src="birthday.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    function playMusic() {
+      document.getElementById("song").play();
+      document.getElementById("btn").style.display = "none";
+    }
+
+    function getNextBirthday() {
+      const now = new Date();
+      let year = now.getFullYear();
+      let birthday = new Date(year, 8, 16); // 16 September
+      if (now > birthday) {
+        birthday = new Date(year + 1, 8, 16);
+      }
+      return birthday.getTime();
+    }
+
+    let target = getNextBirthday();
+
+    setInterval(() => {
+      const now = new Date().getTime();
+      const diff = target - now;
+
+      if (diff <= 0) {
+        document.getElementById("timer").style.display = "none";
+        document.getElementById("msg").style.display = "block";
+        document.getElementById("title").innerText = "It’s Arham’s Day! 🎉";
+        fireworks();
+        return;
+      }
+
+      document.getElementById("d").innerText = Math.floor(diff / 86400000);
+      document.getElementById("h").innerText = Math.floor((diff % 86400000) / 3600000);
+      document.getElementById("m").innerText = Math.floor((diff % 3600000) / 60000);
+      document.getElementById("s").innerText = Math.floor((diff % 60000) / 1000);
+    }, 1000);
+
+    function fireworks() {
+      setInterval(() => {
+        const b = document.createElement("div");
+        b.className = "burst";
+        b.innerText = ["🎆", "✨", "🎉", "💥"][Math.floor(Math.random() * 4)];
+        b.style.left = Math.random() * 100 + "vw";
+        b.style.top = Math.random() * 60 + "vh";
+        document.body.appendChild(b);
+        setTimeout(() => b.remove(), 1200);
+      }, 400);
+    }
+  </script>
+
+</body>
+</html>
